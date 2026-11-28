@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Shopify Product Management API (Part 2)",
+    "description": "Postman v2.1 collection for the Node.js + Express Shopify GraphQL Product Management & Webhook API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "productId", "value": "1234567890" },
+    { "key": "variantId", "value": "9876543210" },
+    { "key": "webhookHmac", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "List Products (GET /api/products)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products?first=10&status=ACTIVE",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"],
+          "query": [
+            { "key": "first", "value": "10", "description": "Number of products (default 10, max 250)" },
+            { "key": "after", "value": "", "disabled": true, "description": "Pagination cursor" },
+            { "key": "status", "value": "ACTIVE", "description": "ACTIVE | DRAFT | ARCHIVED" },
+            { "key": "query", "value": "", "disabled": true, "description": "Shopify search query" }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Product List",
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"products\": [\n    {\n      \"id\": \"1234567890\",\n      \"gid\": \"gid://shopify/Product/1234567890\",\n      \"title\": \"Naked & Raw Coffee Body Scrub\",\n      \"description\": \"Exfoliating coffee body scrub\",\n      \"status\": \"ACTIVE\",\n      \"vendor\": \"mCaffeine\",\n      \"productType\": \"Body Scrub\",\n      \"tags\": [\"coffee\", \"bestseller\"],\n      \"variants\": [\n        {\n          \"id\": \"9876543210\",\n          \"gid\": \"gid://shopify/ProductVariant/9876543210\",\n          \"title\": \"100g\",\n          \"sku\": \"MC-SCRUB-100\",\n          \"price\": \"449.00\",\n          \"compareAtPrice\": \"499.00\",\n          \"inventoryItemId\": \"gid://shopify/InventoryItem/55555\",\n          \"inventoryQuantity\": 42\n        }\n      ]\n    }\n  ],\n  \"pageInfo\": { \"hasNextPage\": true, \"endCursor\": \"eyJsYXN0X2lkIjoxMjM0NTY3ODkwfQ==\" },\n  \"nextCursor\": \"eyJsYXN0X2lkIjoxMjM0NTY3ODkwfQ==\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create Product (POST /api/products)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Espresso Coffee Body Wash\",\n  \"descriptionHtml\": \"<p>Deep cleansing coffee body wash.</p>\",\n  \"vendor\": \"mCaffeine\",\n  \"productType\": \"Body Wash\",\n  \"tags\": [\"coffee\", \"body-wash\"],\n  \"status\": \"ACTIVE\",\n  \"variants\": [\n    {\n      \"title\": \"300ml\",\n      \"sku\": \"MC-BW-300\",\n      \"price\": \"399.00\",\n      \"compareAtPrice\": \"449.00\",\n      \"inventoryQuantity\": 50\n    },\n    {\n      \"title\": \"500ml\",\n      \"sku\": \"MC-BW-500\",\n      \"price\": \"599.00\",\n      \"compareAtPrice\": \"649.00\",\n      \"inventoryQuantity\": 30\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"id\": \"1234567891\",\n  \"gid\": \"gid://shopify/Product/1234567891\",\n  \"title\": \"Espresso Coffee Body Wash\",\n  \"status\": \"ACTIVE\",\n  \"vendor\": \"mCaffeine\",\n  \"variants\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "Update Product (PUT /api/products/:id)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Espresso Coffee Body Wash (Updated)\",\n  \"status\": \"ACTIVE\",\n  \"variants\": [\n    {\n      \"id\": \"{{variantId}}\",\n      \"price\": \"429.00\",\n      \"inventoryQuantity\": 75\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/products/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "products", "{{productId}}"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Updated",
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"id\": \"1234567890\",\n  \"gid\": \"gid://shopify/Product/1234567890\",\n  \"title\": \"Espresso Coffee Body Wash (Updated)\",\n  \"status\": \"ACTIVE\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Products Update Webhook (POST /api/webhooks/products-update)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-Shopify-Hmac-Sha256", "value": "{{webhookHmac}}" },
+          { "key": "X-Shopify-Webhook-Id", "value": "{{$guid}}" },
+          { "key": "X-Shopify-Topic", "value": "products/update" },
+          { "key": "X-Shopify-Shop-Domain", "value": "{{shopifyStoreDomain}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1234567890,\n  \"title\": \"Naked & Raw Coffee Body Scrub\",\n  \"status\": \"active\",\n  \"updated_at\": \"2026-10-01T12:00:00Z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/webhooks/products-update",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "webhooks", "products-update"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Webhook Accepted",
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"received\": true\n}"
+        },
+        {
+          "name": "401 Unauthorized - Invalid HMAC",
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"error\": \"Invalid HMAC signature\"\n}"
+        }
+      ]
+    }
+  ]
+}

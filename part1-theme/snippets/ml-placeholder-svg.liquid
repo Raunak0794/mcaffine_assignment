@@ -1,0 +1,42 @@
+{% comment %}
+  ml-placeholder-svg.liquid
+  Renders an SVG placeholder block when no image is available.
+  Accepts a `ratio` variable (e.g. '1/1', '4/3', '16/9') to control aspect ratio.
+
+  Usage:
+    {%- render 'ml-placeholder-svg', ratio: '4/3' -%}
+{% endcomment %}
+
+{%- liquid
+  assign svg_ratio = ratio | default: '1/1'
+  case svg_ratio
+    when '16/9'
+      assign pad = '56.25%'
+    when '4/3'
+      assign pad = '75%'
+    when '3/2'
+      assign pad = '66.67%'
+    when '1/1'
+      assign pad = '100%'
+    else
+      assign pad = '100%'
+  endcase
+-%}
+
+<div class="ml-placeholder" style="padding-bottom: {{ pad }};" role="img" aria-label="{{ 'sections.multi_listing.placeholder_image' | t }}">
+  <svg
+    class="ml-placeholder__svg"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 525 350"
+    preserveAspectRatio="xMidYMid slice"
+    focusable="false"
+    aria-hidden="true"
+  >
+    <rect width="525" height="350" fill="#E8E8E8"/>
+    <line x1="0" y1="0" x2="525" y2="350" stroke="#C0C0C0" stroke-width="1"/>
+    <line x1="525" y1="0" x2="0" y2="350" stroke="#C0C0C0" stroke-width="1"/>
+    <rect x="195" y="128" width="135" height="94" rx="6" fill="#C8C8C8"/>
+    <circle cx="225" cy="156" r="14" fill="#A8A8A8"/>
+    <polyline points="195,222 240,180 270,205 300,168 330,222" fill="none" stroke="#A8A8A8" stroke-width="3"/>
+  </svg>
+</div>

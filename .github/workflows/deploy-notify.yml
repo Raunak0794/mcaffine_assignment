@@ -1,0 +1,50 @@
+# ============================================================================
+# CI Integration Pattern: Notify Master Logs on Theme Deployment
+# ============================================================================
+# This workflow fires on every push to `main` and sends an HMAC-SHA256 signed
+# deployment event to Master Logs (`POST /api/integrations/deployments`).
+#
+# Required repository secrets:
+#   - MASTER_LOGS_URL : Base URL of Master Logs (e.g. https://logs.example.com)
+#   - DEPLOY_SECRET   : Shared HMAC secret matching DEPLOYMENT_WEBHOOK_SECRET
+#   - SHOPIFY_STORE   : Target *.myshopify.com domain
+#   - SHOPIFY_THEME_ID: Target Shopify theme ID
+# ============================================================================
+
+name: Notify Master Logs on Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notify-master-logs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send signed deployment webhook to Master Logs
+        env:
+          MASTER_LOGS_URL: ${{ secrets.MASTER_LOGS_URL }}
+          DEPLOY_SECRET: ${{ secrets.DEPLOY_SECRET }}
+          SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
+          SHOPIFY_THEME_ID: ${{ secrets.SHOPIFY_THEME_ID }}
+        run: |
+          PAYLOAD=$(cat <<EOF
+          {
+            "repo": "${{ github.repository }}",
+            "commit_sha": "${{ github.sha }}",
+            "author": "${{ github.actor }}",
+            "branch": "${{ github.ref_name }}",
+            "store": "${SHOPIFY_STORE}",
+            "theme_id": "${SHOPIFY_THEME_ID}",
+            "environment": "production"
+          }
+          EOF
+          )
+
+          SIG="sha256=$(printf '%s' "$PAYLOAD" | openssl dgst -sha256 -hmac "$DEPLOY_SECRET" | sed 's/^.* //')"
+
+          curl -fsS -X POST "${MASTER_LOGS_URL}/api/integrations/deployments" \
+            -H "Content-Type: application/json" \
+            -H "X-Deploy-Signature: ${SIG}" \
+            -d "$PAYLOAD"

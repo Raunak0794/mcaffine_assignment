@@ -1,0 +1,46 @@
+{% comment %}
+  ml-card-article.liquid
+  Renders a single article card with featured image, title, published_at, excerpt, and link.
+
+  Expects: article — a Shopify article object
+{% endcomment %}
+
+<article class="ml-card ml-card--article" aria-label="{{ article.title | escape }}">
+  <a href="{{ article.url }}" class="ml-card__link" tabindex="0" aria-label="{{ article.title | escape }}">
+
+    <div class="ml-card__media">
+      {%- if article.image != blank -%}
+        <img
+          src="{{ article.image | image_url: width: 600 }}"
+          srcset="{{ article.image | image_url: width: 400 }} 400w,
+                  {{ article.image | image_url: width: 600 }} 600w,
+                  {{ article.image | image_url: width: 900 }} 900w,
+                  {{ article.image | image_url: width: 1200 }} 1200w"
+          sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1200px) calc((100vw - 64px) / var(--ml-cols-desktop, 4)), 300px"
+          alt="{{ article.image.alt | escape | default: article.title | escape }}"
+          width="{{ article.image.width }}"
+          height="{{ article.image.height }}"
+          loading="lazy"
+          class="ml-card__image"
+        >
+      {%- else -%}
+        {%- render 'ml-placeholder-svg', ratio: '16/9' -%}
+      {%- endif -%}
+    </div>
+
+    <div class="ml-card__body">
+      <time class="ml-card__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+        {{ article.published_at | date: format: 'month_day_year' }}
+      </time>
+
+      <h3 class="ml-card__title">{{ article.title }}</h3>
+
+      {%- if article.excerpt != blank -%}
+        <p class="ml-card__excerpt">{{ article.excerpt | strip_html | truncate: 120 }}</p>
+      {%- elsif article.content != blank -%}
+        <p class="ml-card__excerpt">{{ article.content | strip_html | truncate: 120 }}</p>
+      {%- endif -%}
+    </div>
+
+  </a>
+</article>

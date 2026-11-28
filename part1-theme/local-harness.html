@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Part 1 — Multi-Listing Section Local Visual Harness</title>
+  <link rel="stylesheet" href="./assets/section-multi-listing.css" />
+  <style>
+    :root {
+      --color-background: 255, 255, 255;
+      --color-foreground: 18, 18, 18;
+      --font-body-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-body-family);
+      background: #f5f5f5;
+      color: #121212;
+    }
+    .harness-banner {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 12px 24px;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .harness-banner code {
+      background: rgba(255,255,255,0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .page-width {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="harness-banner">
+    <div><strong>Local HTML Harness</strong> — Mocks Liquid output of <code>sections/multi-listing.liquid</code> for offline visual &amp; responsive testing (320px+).</div>
+    <div>Two independent instances on one page + all 4 content types.</div>
+  </div>
+
+  <!-- INSTANCE 1: Products Slider (testing multi-instance isolation, badges, compare-at price, fallback SVG) -->
+  <multi-listing-section data-section-id="harness-products-1">
+    <section
+      class="multi-listing-section"
+      data-section-id="harness-products-1"
+      data-content-type="products"
+      style="--ml-bg: #ffffff; --ml-color: #121212; --ml-cols-desktop: 4; --ml-cols-mobile: 1.25; --ml-gap: 16px;"
+    >
+      <div class="page-width">
+        <div class="ml-header">
+          <h2 class="ml-heading">Featured Coffee Skincare (Products)</h2>
+          <p class="ml-subheading">Instance 1 — Slider with metafield badge (custom.material) &amp; compare-at pricing</p>
+        </div>
+
+        <div class="ml-scroller-wrapper ml-scroller-wrapper--slider" data-slider="true">
+          <button class="ml-arrow ml-arrow--prev" aria-label="Previous" aria-disabled="true" data-direction="prev">
+            <span aria-hidden="true">‹</span>
+          </button>
+
+          <ul class="ml-list ml-list--slider" role="list" aria-label="Featured Coffee Skincare" data-scroll-container>
+            <li class="ml-item">
+              <article class="ml-card ml-card--product">
+                <a href="#product-1" class="ml-card__link">
+                  <div class="ml-card__media">
+                    <span class="ml-badge">Arabica Coffee</span>
+                    <div class="ml-placeholder" style="aspect-ratio:1/1;background:#ede7e3;display:flex;align-items:center;justify-content:center;">Product 1</div>
+                  </div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Naked &amp; Raw Coffee Body Scrub</h3>
+                    <div class="ml-card__price">
+                      <span class="ml-price--sale">₹449</span>
+                      <s class="ml-price--compare">₹599</s>
+                    </div>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--product">
+                <a href="#product-2" class="ml-card__link">
+                  <div class="ml-card__media">
+                    <span class="ml-badge">Green Tea</span>
+                    <div class="ml-placeholder" style="aspect-ratio:1/1;background:#e3ede7;display:flex;align-items:center;justify-content:center;">Product 2</div>
+                  </div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Green Tea Face Serum</h3>
+                    <div class="ml-card__price"><span>₹625</span></div>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--product">
+                <a href="#product-3" class="ml-card__link">
+                  <div class="ml-card__media">
+                    <div class="ml-placeholder" style="aspect-ratio:1/1;background:#e8e8e8;display:flex;align-items:center;justify-content:center;">SVG Fallback</div>
+                  </div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Espresso Coffee Body Wash (No Image Fallback)</h3>
+                    <div class="ml-card__price"><span>₹399</span></div>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--product">
+                <a href="#product-4" class="ml-card__link">
+                  <div class="ml-card__media">
+                    <span class="ml-badge">Kombucha</span>
+                    <div class="ml-placeholder" style="aspect-ratio:1/1;background:#efe6d8;display:flex;align-items:center;justify-content:center;">Product 4</div>
+                  </div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Kombucha Hydra Repair Moisturizer</h3>
+                    <div class="ml-card__price">
+                      <span class="ml-price--sale">₹499</span>
+                      <s class="ml-price--compare">₹649</s>
+                    </div>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--product">
+                <a href="#product-5" class="ml-card__link">
+                  <div class="ml-card__media">
+                    <div class="ml-placeholder" style="aspect-ratio:1/1;background:#e4dce8;display:flex;align-items:center;justify-content:center;">Product 5</div>
+                  </div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Coffee Under Eye Cream</h3>
+                    <div class="ml-card__price"><span>₹575</span></div>
+                  </div>
+                </a>
+              </article>
+            </li>
+          </ul>
+
+          <button class="ml-arrow ml-arrow--next" aria-label="Next" aria-disabled="false" data-direction="next">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="ml-footer">
+          <a href="#all-products" class="ml-view-all button">View All Products</a>
+        </div>
+      </div>
+    </section>
+  </multi-listing-section>
+
+  <!-- INSTANCE 2: Collections Slider -->
+  <multi-listing-section data-section-id="harness-collections-2">
+    <section
+      class="multi-listing-section"
+      data-section-id="harness-collections-2"
+      data-content-type="collections"
+      style="--ml-bg: #faf7f5; --ml-color: #1f1b18; --ml-cols-desktop: 3; --ml-cols-mobile: 1.25; --ml-gap: 16px;"
+    >
+      <div class="page-width">
+        <div class="ml-header">
+          <h2 class="ml-heading">Shop by Collection</h2>
+          <p class="ml-subheading">Instance 2 — Independent scroll state &amp; controls</p>
+        </div>
+        <div class="ml-scroller-wrapper ml-scroller-wrapper--slider" data-slider="true">
+          <button class="ml-arrow ml-arrow--prev" aria-label="Previous" aria-disabled="true" data-direction="prev">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <ul class="ml-list ml-list--slider" role="list" aria-label="Shop by Collection" data-scroll-container>
+            <li class="ml-item">
+              <article class="ml-card ml-card--collection">
+                <a href="#col-1" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:4/3;background:#d9c5b2;display:flex;align-items:center;justify-content:center;">Collection 1</div></div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Coffee Range</h3>
+                    <p class="ml-card__excerpt">Energizing Arabica-infused body &amp; face care.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--collection">
+                <a href="#col-2" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:4/3;background:#c5d9c8;display:flex;align-items:center;justify-content:center;">Collection 2</div></div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Green Tea Range</h3>
+                    <p class="ml-card__excerpt">Antioxidant-rich hydration for blemish-prone skin.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--collection">
+                <a href="#col-3" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:4/3;background:#d9d0c5;display:flex;align-items:center;justify-content:center;">Collection 3</div></div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Body Scrubs</h3>
+                    <p class="ml-card__excerpt">Gentle exfoliation for smooth, glowing skin.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--collection">
+                <a href="#col-4" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:4/3;background:#e2d5e8;display:flex;align-items:center;justify-content:center;">Collection 4</div></div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Gift Sets</h3>
+                  </div>
+                </a>
+              </article>
+            </li>
+          </ul>
+          <button class="ml-arrow ml-arrow--next" aria-label="Next" aria-disabled="false" data-direction="next">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </multi-listing-section>
+
+  <!-- INSTANCE 3: Blog Articles Grid -->
+  <multi-listing-section data-section-id="harness-articles-3">
+    <section
+      class="multi-listing-section"
+      data-section-id="harness-articles-3"
+      data-content-type="articles"
+      style="--ml-bg: #ffffff; --ml-color: #121212; --ml-cols-desktop: 3; --ml-cols-mobile: 1; --ml-gap: 20px;"
+    >
+      <div class="page-width">
+        <div class="ml-header">
+          <h2 class="ml-heading">Journal &amp; Skincare Guides (Blog Articles)</h2>
+        </div>
+        <div class="ml-scroller-wrapper">
+          <ul class="ml-list" role="list" aria-label="Journal">
+            <li class="ml-item">
+              <article class="ml-card ml-card--article">
+                <a href="#art-1" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:16/10;background:#e6ded8;display:flex;align-items:center;justify-content:center;">Article 1</div></div>
+                  <div class="ml-card__body">
+                    <time class="ml-card__date" datetime="2026-11-15">Nov 15, 2026</time>
+                    <h3 class="ml-card__title">Why Caffeine Works in Skincare</h3>
+                    <p class="ml-card__excerpt">Discover how antioxidants in pure Arabica coffee help reduce puffiness and brighten skin.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--article">
+                <a href="#art-2" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:16/10;background:#dde6df;display:flex;align-items:center;justify-content:center;">Article 2</div></div>
+                  <div class="ml-card__body">
+                    <time class="ml-card__date" datetime="2026-11-10">Nov 10, 2026</time>
+                    <h3 class="ml-card__title">Morning vs Night Exfoliation</h3>
+                    <p class="ml-card__excerpt">How often should you exfoliate? A dermatologist-backed routine guide.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--article">
+                <a href="#art-3" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:16/10;background:#e5e2ec;display:flex;align-items:center;justify-content:center;">Article 3</div></div>
+                  <div class="ml-card__body">
+                    <time class="ml-card__date" datetime="2026-11-02">Nov 02, 2026</time>
+                    <h3 class="ml-card__title">Building a 3-Step Hydration Routine</h3>
+                    <p class="ml-card__excerpt">Simple, effective layering for winter skin barrier support.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </multi-listing-section>
+
+  <!-- INSTANCE 4: Pages Grid -->
+  <multi-listing-section data-section-id="harness-pages-4">
+    <section
+      class="multi-listing-section"
+      data-section-id="harness-pages-4"
+      data-content-type="pages"
+      style="--ml-bg: #f8f9fa; --ml-color: #121212; --ml-cols-desktop: 3; --ml-cols-mobile: 1; --ml-gap: 16px;"
+    >
+      <div class="page-width">
+        <div class="ml-header">
+          <h2 class="ml-heading">Explore Our Brand (Pages)</h2>
+        </div>
+        <div class="ml-scroller-wrapper">
+          <ul class="ml-list" role="list" aria-label="Explore Our Brand">
+            <li class="ml-item">
+              <article class="ml-card ml-card--page">
+                <a href="#page-1" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:16/10;background:#e0e7ef;display:flex;align-items:center;justify-content:center;">Page Metafield Image</div></div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">About Us</h3>
+                    <p class="ml-card__excerpt">India's first caffeinated personal care brand, PETA certified &amp; plastic positive.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--page">
+                <a href="#page-2" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:16/10;background:#e8e8e8;display:flex;align-items:center;justify-content:center;">Placeholder</div></div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Our Ingredients</h3>
+                    <p class="ml-card__excerpt">100% vegan, paraben-free formulations sourced responsibly.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+            <li class="ml-item">
+              <article class="ml-card ml-card--page">
+                <a href="#page-3" class="ml-card__link">
+                  <div class="ml-card__media"><div class="ml-placeholder" style="aspect-ratio:16/10;background:#e8e8e8;display:flex;align-items:center;justify-content:center;">Placeholder</div></div>
+                  <div class="ml-card__body">
+                    <h3 class="ml-card__title">Sustainability Promise</h3>
+                    <p class="ml-card__excerpt">Zero plastic footprint initiatives across all shipments.</p>
+                  </div>
+                </a>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </multi-listing-section>
+
+  <script src="./assets/section-multi-listing.js" defer></script>
+</body>
+</html>

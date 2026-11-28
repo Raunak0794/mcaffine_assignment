@@ -1,0 +1,21 @@
+query GetLocations {
+  locations(first: 1) {
+    edges {
+      node {
+        id
+        name
+        address {
+          address1
+          city
+          country
+        }
+        isActive
+        fulfillsOnlineOrders
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

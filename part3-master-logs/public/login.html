@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Master Logs</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-header">
+      <h1>Master Logs</h1>
+      <p>Centralized Shopify Event Audit Trail</p>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <label for="apiKeyInput">API Key</label>
+      <input
+        id="apiKeyInput"
+        type="password"
+        placeholder="Enter your API key..."
+        required
+        autocomplete="off"
+      />
+      <p id="loginError" class="error-text" hidden></p>
+      <button type="submit" class="btn btn-primary">Sign In</button>
+    </form>
+
+    <p class="login-hint">
+      Your API key is stored in <code>sessionStorage</code> and sent via
+      <code>X-API-Key</code> header.
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const input = document.getElementById('apiKeyInput');
+    const errEl = document.getElementById('loginError');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errEl.hidden = true;
+      const key = input.value.trim();
+      if (!key) return;
+
+      try {
+        const res = await fetch('/api/stores', {
+          headers: { 'X-API-Key': key },
+        });
+        if (!res.ok) {
+          throw new Error('Invalid API key');
+        }
+        sessionStorage.setItem('master_logs_api_key', key);
+        window.location.href = '/index.html';
+      } catch (err) {
+        errEl.textContent = err.message || 'Authentication failed';
+        errEl.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

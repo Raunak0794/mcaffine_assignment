@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "multi_listing_related": {
+      "type": "multi-listing",
+      "settings": {
+        "content_type": "collections",
+        "heading": "Explore More Collections",
+        "max_items": 4,
+        "desktop_items_per_row": 4,
+        "mobile_items_per_view": "1.2",
+        "card_gap": 16,
+        "color_scheme": "background-2",
+        "enable_slider": true,
+        "show_arrows": true,
+        "show_view_all": false
+      }
+    }
+  },
+  "order": [
+    "multi_listing_related"
+  ]
+}

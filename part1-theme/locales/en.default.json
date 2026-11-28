@@ -1,0 +1,102 @@
+{
+  "sections": {
+    "multi_listing": {
+      "name": "Multi Listing",
+      "empty_state": "No items found. Select a content source or add blocks in the theme editor.",
+      "previous": "Previous items",
+      "next": "Next items",
+      "placeholder_image": "Placeholder image",
+      "material_badge": "Material: {{ material }}",
+      "price_label": "Price",
+      "collection_product_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      },
+      "settings": {
+        "content_type": {
+          "label": "Content type",
+          "info": "For pages, add Page Item blocks below.",
+          "options": {
+            "products": "Products",
+            "collections": "Collections",
+            "articles": "Articles",
+            "pages": "Pages"
+          }
+        },
+        "product_list": {
+          "label": "Products",
+          "info": "Used when Content type is Products."
+        },
+        "collection_list": {
+          "label": "Collections",
+          "info": "Used when Content type is Collections."
+        },
+        "blog": {
+          "label": "Blog",
+          "info": "Used when Content type is Articles."
+        },
+        "article_limit": {
+          "label": "Max articles"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "subheading": {
+          "label": "Subheading"
+        },
+        "max_items": {
+          "label": "Maximum items to show"
+        },
+        "desktop_items_per_row": {
+          "label": "Items per row (desktop)"
+        },
+        "mobile_items_per_view": {
+          "label": "Items per view (mobile)"
+        },
+        "card_gap": {
+          "label": "Gap between cards (px)"
+        },
+        "color_scheme": {
+          "label": "Color scheme"
+        },
+        "background_color": {
+          "label": "Custom background color"
+        },
+        "text_color": {
+          "label": "Custom text color"
+        },
+        "enable_slider": {
+          "label": "Enable horizontal scroller / slider"
+        },
+        "show_arrows": {
+          "label": "Show prev/next arrows"
+        },
+        "show_view_all": {
+          "label": "Show \"View all\" button"
+        },
+        "cta_text": {
+          "label": "Button label"
+        },
+        "cta_url": {
+          "label": "Button URL"
+        }
+      },
+      "blocks": {
+        "page_item": {
+          "name": "Page",
+          "settings": {
+            "page": {
+              "label": "Page"
+            }
+          }
+        }
+      },
+      "presets": {
+        "products": "Multi Listing — Products",
+        "collections": "Multi Listing — Collections",
+        "articles": "Multi Listing — Articles",
+        "pages": "Multi Listing — Pages"
+      }
+    }
+  }
+}

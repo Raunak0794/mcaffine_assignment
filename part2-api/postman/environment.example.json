@@ -1,0 +1,10 @@
+{
+  "name": "Shopify Part 2 API - Local",
+  "values": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "enabled": true },
+    { "key": "shopifyStoreDomain", "value": "your-store.myshopify.com", "enabled": true },
+    { "key": "productId", "value": "1234567890", "enabled": true },
+    { "key": "variantId", "value": "9876543210", "enabled": true },
+    { "key": "webhookHmac", "value": "<compute-base64-hmac-sha256-of-raw-body>", "enabled": true }
+  ]
+}

@@ -1,0 +1,48 @@
+{% comment %}
+  ml-card-collection.liquid
+  Renders a single collection card with image, title, optional description, and link.
+
+  Expects: collection — a Shopify collection object
+{% endcomment %}
+
+{%- liquid
+  assign col_image = collection.image | default: collection.products.first.featured_image
+-%}
+
+<article class="ml-card ml-card--collection" aria-label="{{ collection.title | escape }}">
+  <a href="{{ collection.url }}" class="ml-card__link" tabindex="0" aria-label="{{ collection.title | escape }}">
+
+    <div class="ml-card__media">
+      {%- if col_image != blank -%}
+        <img
+          src="{{ col_image | image_url: width: 600 }}"
+          srcset="{{ col_image | image_url: width: 400 }} 400w,
+                  {{ col_image | image_url: width: 600 }} 600w,
+                  {{ col_image | image_url: width: 900 }} 900w,
+                  {{ col_image | image_url: width: 1200 }} 1200w"
+          sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1200px) calc((100vw - 64px) / var(--ml-cols-desktop, 4)), 300px"
+          alt="{{ col_image.alt | escape | default: collection.title | escape }}"
+          width="{{ col_image.width }}"
+          height="{{ col_image.height }}"
+          loading="lazy"
+          class="ml-card__image"
+        >
+      {%- else -%}
+        {%- render 'ml-placeholder-svg', ratio: '4/3' -%}
+      {%- endif -%}
+    </div>
+
+    <div class="ml-card__body">
+      <h3 class="ml-card__title">{{ collection.title }}</h3>
+
+      {%- if collection.description != blank -%}
+        <p class="ml-card__description">{{ collection.description | strip_html | truncate: 100 }}</p>
+      {%- endif -%}
+
+      <span class="ml-card__count">
+        {{ 'sections.multi_listing.collection_product_count' | t: count: collection.products_count }}
+      </span>
+    </div>
+
+  </a>
+</article>

@@ -1,0 +1,23 @@
+{
+  "id": 9001001,
+  "title": "Coffee Body Scrub 100g",
+  "body_html": "<p>Exfoliating Arabica coffee body scrub.</p>",
+  "vendor": "mCaffeine",
+  "product_type": "Body Care",
+  "handle": "coffee-body-scrub-100g",
+  "status": "active",
+  "tags": "bestseller, coffee, scrub",
+  "created_at": "2026-10-01T08:00:00Z",
+  "updated_at": "2026-11-27T10:15:30Z",
+  "published_at": "2026-10-01T08:05:00Z",
+  "variants": [
+    {
+      "id": 44001001,
+      "title": "100g",
+      "price": "449.00",
+      "compare_at_price": "499.00",
+      "sku": "MC-CBS-100"
+    }
+  ],
+  "email": "[REDACTED]"
+}

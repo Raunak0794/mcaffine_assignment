@@ -1,0 +1,50 @@
+{% comment %}
+  ml-card-page.liquid
+  Renders a single page card.
+  Featured image comes from page metafield custom.featured_image (file_reference).
+  Excerpt is page.content stripped of HTML, truncated to 150 chars.
+
+  Expects: page — a Shopify page object
+{% endcomment %}
+
+{%- liquid
+  assign featured_image_meta = page.metafields.custom.featured_image
+  assign page_image = nil
+  if featured_image_meta != blank
+    assign page_image = featured_image_meta.value
+  endif
+-%}
+
+<article class="ml-card ml-card--page" aria-label="{{ page.title | escape }}">
+  <a href="{{ page.url }}" class="ml-card__link" tabindex="0" aria-label="{{ page.title | escape }}">
+
+    <div class="ml-card__media">
+      {%- if page_image != blank -%}
+        <img
+          src="{{ page_image | image_url: width: 600 }}"
+          srcset="{{ page_image | image_url: width: 400 }} 400w,
+                  {{ page_image | image_url: width: 600 }} 600w,
+                  {{ page_image | image_url: width: 900 }} 900w,
+                  {{ page_image | image_url: width: 1200 }} 1200w"
+          sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1200px) calc((100vw - 64px) / var(--ml-cols-desktop, 4)), 300px"
+          alt="{{ page_image.alt | escape | default: page.title | escape }}"
+          width="{{ page_image.width }}"
+          height="{{ page_image.height }}"
+          loading="lazy"
+          class="ml-card__image"
+        >
+      {%- else -%}
+        {%- render 'ml-placeholder-svg', ratio: '4/3' -%}
+      {%- endif -%}
+    </div>
+
+    <div class="ml-card__body">
+      <h3 class="ml-card__title">{{ page.title }}</h3>
+
+      {%- if page.content != blank -%}
+        <p class="ml-card__excerpt">{{ page.content | strip_html | truncate: 150 }}</p>
+      {%- endif -%}
+    </div>
+
+  </a>
+</article>

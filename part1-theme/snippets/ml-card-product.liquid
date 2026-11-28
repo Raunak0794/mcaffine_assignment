@@ -1,0 +1,68 @@
+{% comment %}
+  ml-card-product.liquid
+  Renders a single product card with srcset, price, vendor, compare-at price,
+  and optional metafield badge (custom.material).
+
+  Expects: product — a Shopify product object
+{% endcomment %}
+
+{%- liquid
+  assign featured_image = product.featured_image
+  assign material_meta  = product.metafields.custom.material
+  assign compare_price  = product.compare_at_price
+  assign has_discount   = false
+  if compare_price > product.price
+    assign has_discount = true
+  endif
+-%}
+
+<article class="ml-card ml-card--product" aria-label="{{ product.title | escape }}">
+  <a href="{{ product.url }}" class="ml-card__link" tabindex="0" aria-label="{{ product.title | escape }}">
+
+    <div class="ml-card__media">
+      {%- if featured_image != blank -%}
+        {%- assign img_width   = 600 -%}
+        {%- assign img_width_2 = 1200 -%}
+        <img
+          src="{{ featured_image | image_url: width: img_width }}"
+          srcset="{{ featured_image | image_url: width: 400 }} 400w,
+                  {{ featured_image | image_url: width: 600 }} 600w,
+                  {{ featured_image | image_url: width: 900 }} 900w,
+                  {{ featured_image | image_url: width: img_width_2 }} {{ img_width_2 }}w"
+          sizes="(max-width: 600px) calc(100vw - 32px), (max-width: 1200px) calc((100vw - 64px) / var(--ml-cols-desktop, 4)), 300px"
+          alt="{{ featured_image.alt | escape | default: product.title | escape }}"
+          width="{{ featured_image.width }}"
+          height="{{ featured_image.height }}"
+          loading="lazy"
+          class="ml-card__image"
+        >
+      {%- else -%}
+        {%- render 'ml-placeholder-svg', ratio: '1/1' -%}
+      {%- endif -%}
+
+      {%- if material_meta != blank -%}
+        <span class="ml-badge ml-badge--material" aria-label="{{ 'sections.multi_listing.material_badge' | t: material: material_meta.value }}">
+          {{ material_meta.value }}
+        </span>
+      {%- endif -%}
+    </div>
+
+    <div class="ml-card__body">
+      {%- if product.vendor != blank -%}
+        <p class="ml-card__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+
+      <h3 class="ml-card__title">{{ product.title }}</h3>
+
+      <div class="ml-card__price" aria-label="{{ 'sections.multi_listing.price_label' | t }}">
+        {%- if has_discount -%}
+          <s class="ml-card__compare-price">{{ compare_price | money }}</s>
+          <span class="ml-card__sale-price price--on-sale">{{ product.price | money }}</span>
+        {%- else -%}
+          <span class="ml-card__price-value">{{ product.price | money }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </a>
+</article>

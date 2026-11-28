@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "multi_listing_recommended": {
+      "type": "multi-listing",
+      "settings": {
+        "content_type": "products",
+        "heading": "You May Also Like",
+        "max_items": 8,
+        "desktop_items_per_row": 4,
+        "mobile_items_per_view": "1.2",
+        "card_gap": 16,
+        "color_scheme": "background-2",
+        "enable_slider": true,
+        "show_arrows": true,
+        "show_view_all": true,
+        "cta_text": "Shop all",
+        "cta_url": "/collections/all"
+      }
+    }
+  },
+  "order": [
+    "multi_listing_recommended"
+  ]
+}

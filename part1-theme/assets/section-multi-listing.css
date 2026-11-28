@@ -1,0 +1,412 @@
+/* =============================================================================
+   section-multi-listing.css
+   Full styles for the Multi-Listing section.
+   Scroll-snap, flex layout, card styles, arrow buttons, responsive,
+   focus rings, reduced-motion, disabled states.
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   Section wrapper
+   --------------------------------------------------------------------------- */
+.multi-listing-section {
+  overflow-x: hidden;
+  padding: 4rem 0;
+  background-color: var(--ml-bg, transparent);
+  color: var(--ml-color, inherit);
+}
+
+/* ---------------------------------------------------------------------------
+   Header
+   --------------------------------------------------------------------------- */
+.ml-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.ml-heading {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+.ml-subheading {
+  font-size: 1rem;
+  margin: 0;
+  opacity: 0.75;
+}
+
+/* ---------------------------------------------------------------------------
+   Scroller wrapper — relative for arrow positioning
+   --------------------------------------------------------------------------- */
+.ml-scroller-wrapper {
+  position: relative;
+}
+
+/* ---------------------------------------------------------------------------
+   List — grid mode (default)
+   --------------------------------------------------------------------------- */
+.ml-list {
+  display: grid;
+  grid-template-columns: repeat(var(--ml-cols-desktop, 4), minmax(0, 1fr));
+  gap: var(--ml-gap, 16px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   List — slider mode
+   --------------------------------------------------------------------------- */
+.ml-list--slider {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: var(--ml-gap, 16px);
+  /* hide native scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* padding keeps last card fully visible */
+  padding-bottom: 2px;
+}
+
+.ml-list--slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   List items
+   --------------------------------------------------------------------------- */
+.ml-item {
+  min-width: 0; /* prevent flex blowout */
+}
+
+/* Grid mode */
+.ml-list:not(.ml-list--slider) .ml-item {
+  width: 100%;
+}
+
+/* Slider mode — snap each item */
+.ml-list--slider .ml-item {
+  flex: 0 0 calc((100% - (var(--ml-cols-desktop, 4) - 1) * var(--ml-gap, 16px)) / var(--ml-cols-desktop, 4));
+  scroll-snap-align: start;
+}
+
+/* ---------------------------------------------------------------------------
+   Cards — shared
+   --------------------------------------------------------------------------- */
+.ml-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-background, #fff);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-card {
+    transition: none;
+  }
+}
+
+.ml-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Card link — covers full card
+   --------------------------------------------------------------------------- */
+.ml-card__link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+.ml-card__link:focus-visible {
+  outline: 3px solid var(--color-foreground, #000);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   Card media
+   --------------------------------------------------------------------------- */
+.ml-card__media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.ml-card__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 4/3;
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-card__image {
+    transition: none;
+  }
+}
+
+.ml-card__link:hover .ml-card__image {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-card__link:hover .ml-card__image {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Card body
+   --------------------------------------------------------------------------- */
+.ml-card__body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.25rem;
+}
+
+.ml-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ml-card__vendor {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+  margin: 0;
+}
+
+.ml-card__description,
+.ml-card__excerpt {
+  font-size: 0.875rem;
+  margin: 0;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.ml-card__date {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.ml-card__count {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  margin-top: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Price
+   --------------------------------------------------------------------------- */
+.ml-card__price {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.ml-card__price-value {
+  font-weight: 600;
+}
+
+.ml-card__compare-price {
+  font-size: 0.875rem;
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.ml-card__sale-price {
+  font-weight: 700;
+  color: var(--color-sale, #c0392b);
+}
+
+/* ---------------------------------------------------------------------------
+   Material badge
+   --------------------------------------------------------------------------- */
+.ml-badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.2em 0.6em;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.ml-badge--material {
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------------------
+   Placeholder SVG
+   --------------------------------------------------------------------------- */
+.ml-placeholder {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.ml-placeholder__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Arrow buttons
+   --------------------------------------------------------------------------- */
+.ml-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--color-foreground, #000);
+  background: var(--color-background, #fff);
+  color: var(--color-foreground, #000);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+  padding: 0;
+  /* Raise above scroller */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ml-arrow {
+    transition: none;
+  }
+}
+
+.ml-arrow:hover {
+  background: var(--color-foreground, #000);
+  color: var(--color-background, #fff);
+}
+
+.ml-arrow:focus-visible {
+  outline: 3px solid var(--color-foreground, #000);
+  outline-offset: 3px;
+}
+
+.ml-arrow--prev {
+  left: -20px;
+}
+
+.ml-arrow--next {
+  right: -20px;
+}
+
+/* Disabled state */
+.ml-arrow[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------------
+   View all
+   --------------------------------------------------------------------------- */
+.ml-view-all {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Empty state (design mode only)
+   --------------------------------------------------------------------------- */
+.ml-empty-state {
+  padding: 3rem 1rem;
+  text-align: center;
+  border: 2px dashed currentColor;
+  border-radius: 8px;
+  opacity: 0.5;
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive — tablet
+   --------------------------------------------------------------------------- */
+@media (max-width: 989px) {
+  .ml-list:not(.ml-list--slider) {
+    grid-template-columns: repeat(
+      min(var(--ml-cols-desktop, 4), 2),
+      minmax(0, 1fr)
+    );
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive — mobile
+   --------------------------------------------------------------------------- */
+@media (max-width: 599px) {
+  .multi-listing-section {
+    padding: 2.5rem 0;
+  }
+
+  /* Grid mode — single column on mobile */
+  .ml-list:not(.ml-list--slider) {
+    grid-template-columns: 1fr;
+  }
+
+  /* Slider mode — mobile columns governed by --ml-cols-mobile */
+  .ml-list--slider .ml-item {
+    flex: 0 0 calc((100% - (var(--ml-cols-mobile, 1) - 1) * var(--ml-gap, 16px)) / var(--ml-cols-mobile, 1));
+  }
+
+  /* arrows stay reachable but tuck in a bit */
+  .ml-arrow--prev { left: -8px; }
+  .ml-arrow--next { right: -8px; }
+}
+
+/* ---------------------------------------------------------------------------
+   Very small screens — 320px minimum
+   --------------------------------------------------------------------------- */
+@media (max-width: 359px) {
+  .ml-list--slider .ml-item {
+    flex: 0 0 calc(100% - 2 * var(--ml-gap, 16px));
+  }
+
+  .ml-arrow {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,15 @@
+=== PART 2 LIVE API VERIFICATION ===
+Store: mcaffine-assignment-dev.myshopify.com
+API Version: 2026-10
+Timestamp (IST): 28/11/2026, 3:34:09 pm
+
+1) GET /api/products?first=3&status=ACTIVE -> HTTP 200
+   Returned products: 3
+   nextCursor: eyJsYXN0X2lkIjo4MjgxNTczMzU5Njk0LCJsYXN0X3ZhbHVlIjoiODI4MTU3MzM1OTY5NCJ9
+   First product: Espresso Coffee Body Scrub (gid://shopify/Product/8281572999246)
+
+2) POST /api/products -> HTTP 201
+   Created ID/GID: gid://shopify/Product/8281607143502
+
+3) PUT /api/products/8281607143502 -> HTTP 200
+   Updated title: Live API Test Coffee Mist (Updated)

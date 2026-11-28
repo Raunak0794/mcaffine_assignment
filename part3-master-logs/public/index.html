@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Logs — Shopify Audit Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-dot"></span>
+      <h1>Master Logs</h1>
+      <span class="subtitle">Centralized Shopify Audit Trail (IST)</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="liveIndicator" class="badge badge-live" title="SSE Live Stream">Live</span>
+      <button id="exportCsvBtn" class="btn btn-secondary">Export CSV</button>
+      <button id="logoutBtn" class="btn btn-ghost">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Tiles -->
+    <section class="summary-grid" id="summaryGrid">
+      <div class="summary-tile">
+        <span class="tile-label">Total (30d)</span>
+        <strong class="tile-value" id="tileTotal">—</strong>
+      </div>
+      <div class="summary-tile">
+        <span class="tile-label">Products</span>
+        <strong class="tile-value" id="tileProduct">—</strong>
+      </div>
+      <div class="summary-tile">
+        <span class="tile-label">Collections</span>
+        <strong class="tile-value" id="tileCollection">—</strong>
+      </div>
+      <div class="summary-tile">
+        <span class="tile-label">Discounts</span>
+        <strong class="tile-value" id="tileDiscount">—</strong>
+      </div>
+      <div class="summary-tile">
+        <span class="tile-label">Themes / CI</span>
+        <strong class="tile-value" id="tileTheme">—</strong>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-bar">
+      <select id="filterStore" aria-label="Filter by store">
+        <option value="">All Stores</option>
+      </select>
+
+      <input type="date" id="filterFrom" aria-label="From date" title="From date" />
+      <input type="date" id="filterTo" aria-label="To date" title="To date" />
+
+      <select id="filterCategory" aria-label="Filter by category">
+        <option value="">All Categories</option>
+        <option value="product">Product</option>
+        <option value="collection">Collection</option>
+        <option value="discount">Discount</option>
+        <option value="theme">Theme</option>
+      </select>
+
+      <select id="filterAction" aria-label="Filter by action">
+        <option value="">All Actions</option>
+        <option value="create">Create</option>
+        <option value="update">Update</option>
+        <option value="delete">Delete</option>
+        <option value="publish">Publish</option>
+        <option value="deployment">Deployment</option>
+      </select>
+
+      <select id="filterActorType" aria-label="Filter by actor type">
+        <option value="">All Actors</option>
+        <option value="staff_user">Staff User</option>
+        <option value="app">App</option>
+        <option value="deployment_system">Deployment System</option>
+        <option value="unknown">Unknown</option>
+      </select>
+
+      <input
+        type="search"
+        id="filterSearch"
+        placeholder="Search resource or actor..."
+        aria-label="Free text search"
+      />
+
+      <button id="applyFiltersBtn" class="btn btn-primary">Filter</button>
+      <button id="resetFiltersBtn" class="btn btn-ghost">Reset</button>
+    </section>
+
+    <!-- Activity Table -->
+    <section class="table-card">
+      <table class="activity-table">
+        <thead>
+          <tr>
+            <th>Timestamp (IST)</th>
+            <th>Store</th>
+            <th>Category</th>
+            <th>Action</th>
+            <th>Resource</th>
+            <th>Actor</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="activityTableBody">
+          <tr>
+            <td colspan="7" class="empty-cell">Loading activities...</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pagination-bar">
+        <button id="loadMoreBtn" class="btn btn-secondary" hidden>Load More</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Drawer -->
+  <aside id="detailDrawer" class="drawer" hidden>
+    <div class="drawer-header">
+      <h2 id="drawerTitle">Activity Detail</h2>
+      <button id="closeDrawerBtn" class="btn btn-ghost" aria-label="Close detail">✕</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>

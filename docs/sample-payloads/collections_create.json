@@ -1,0 +1,11 @@
+{
+  "id": 4002001,
+  "handle": "coffee-bestsellers",
+  "title": "Coffee Bestsellers",
+  "updated_at": "2026-11-27T10:20:00Z",
+  "body_html": "<p>Top-rated coffee skincare essentials.</p>",
+  "published_at": "2026-11-27T10:20:00Z",
+  "sort_order": "best-selling",
+  "published_scope": "web",
+  "admin_graphql_api_id": "gid://shopify/Collection/4002001"
+}

@@ -1,0 +1,27 @@
+mutation ProductVariantsBulkUpdate(
+  $productId: ID!
+  $variants: [ProductVariantsBulkInput!]!
+) {
+  productVariantsBulkUpdate(productId: $productId, variants: $variants) {
+    productVariants {
+      id
+      title
+      sku
+      price
+      compareAtPrice
+      inventoryQuantity
+      inventoryItem {
+        id
+      }
+    }
+    product {
+      id
+      title
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}
