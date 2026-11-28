@@ -3,6 +3,8 @@
 -- Part 3 Master Logs
 -- ============================================================
 
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
 -- Additional covering index for resource snapshot lookups
 CREATE INDEX IF NOT EXISTS idx_resource_snapshots_store_type_id
   ON resource_snapshots(store_id, resource_type, resource_id);

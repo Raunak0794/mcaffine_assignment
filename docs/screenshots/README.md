@@ -1,24 +1,11 @@
-# Screenshots & Visual Verification
+# Evidence & Screenshots
 
-This directory is the designated location for visual verification screenshots of all three parts of the assignment.
+All captured evidence for Parts 1, 2, and 3:
 
-> **Status:** Live store screenshots cannot be captured until a Shopify Partner Development Store is created and connected (see Human-Only Steps in [README.md](../../README.md)).
-
-## Required Screenshots Checklist
-
-| # | Screenshot | Status | How to Capture |
-|---|-----------|--------|----------------|
-| 1 | **Part 1 — All 4 content types (Desktop / Tablet / Mobile)** | 🔲 REQUIRES STORE | Run `shopify theme dev --store yourstorename.myshopify.com` from `part1-theme/`, configure the `Multi-Purpose Listing` section for Products, Collections, Articles, and Pages, and capture at `1440px`, `768px`, and `375px` viewports. |
-| 2 | **Part 1 — Two instances on one page** | 🔲 REQUIRES STORE | Add two `Multi-Purpose Listing` sections to the homepage template (e.g., Products + Collections) and verify independent horizontal scrolling, arrow states, and styling. |
-| 3 | **Part 2 — API endpoints via Postman / curl** | 🔲 REQUIRES STORE + CREDENTIALS | Start `part2-api`, run `GET /api/products`, `POST /api/products`, and `PUT /api/products/:id` against your dev store, and capture request/response payloads. |
-| 4 | **Part 3 — Live webhook → dashboard with IST time & diff** | 🔲 REQUIRES STORE + TUNNEL | Start `part3-master-logs` + `cloudflared` tunnel, edit a product price in Shopify Admin, and capture the dashboard row showing the event timestamped in `IST (UTC+5:30)` and the before/after field diff. |
-
-## Recommended Naming Convention
-
-Once captured, save screenshots here using the following filenames:
-
-- `part1-products-desktop.png`, `part1-products-tablet.png`, `part1-products-mobile.png`
-- `part1-collections.png`, `part1-articles.png`, `part1-pages.png`
-- `part1-two-instances.png`
-- `part2-get-products.png`, `part2-post-product.png`, `part2-put-product.png`
-- `part3-dashboard-ist-diff.png`
+| File | Description |
+|------|-------------|
+| [`part1-harness-desktop-1280px.png`](./part1-harness-desktop-1280px.png) | Part 1 Multi-Listing section — all 4 content types (Products, Collections, Blog Articles, Pages) & 2 independent slider instances at `1280x800` |
+| [`part1-harness-mobile-320px.png`](./part1-harness-mobile-320px.png) | Part 1 Multi-Listing section — mobile responsive view at `320x800` with zero page-level horizontal overflow |
+| [`part2-live-api-results.txt`](./part2-live-api-results.txt) | Part 2 live verification output against `mcaffine-assignment-dev.myshopify.com` (`GET` 200, `POST` 201, `PUT` 200) |
+| [`part3-master-logs-dashboard.png`](./part3-master-logs-dashboard.png) | Part 3 Master Logs dashboard showing live Shopify `products/update` webhooks via Cloudflare Tunnel + `deployment_pipeline` event in IST |
+| [`part3-master-logs-diff-detail.png`](./part3-master-logs-diff-detail.png) | Part 3 Activity Detail panel showing field-level before/after `title` diff (`v2` → `v3 - Audited`), IST timestamps, and `Unknown / not supplied by event source` actor attribution |

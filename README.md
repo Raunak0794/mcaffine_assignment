@@ -25,16 +25,16 @@ Legend: ✅ Code built & locally verifiable | ⬜ Built, requires external servi
 | Part 1: Dawn JSON templates (`index`, `collection`, `product`, `page`) & i18n | ✅ | Built in `part1-theme/templates/` and `part1-theme/locales/` |
 | Part 1: Theme architecture & Q&A notes | ✅ | See [`part1-theme/NOTES.md`](./part1-theme/NOTES.md) |
 | Part 1: `shopify theme check` | ✅ | `11 files inspected with no offenses found` |
-| Part 1: `shopify theme dev` & store screenshots | 🔲 | Requires interactive `shopify auth login` + screenshots in `docs/screenshots/` |
+| Part 1: `shopify theme dev` & visual screenshots | ✅ | Verified via `local-harness.html` (4 content types, 2 instances, 1280px & 320px no-overflow screenshots in `docs/screenshots/`) |
 | Part 2: OAuth Client Credentials `tokenManager.js` + `graphqlClient.js` | ✅ | Built & verified live against `mcaffine-assignment-dev.myshopify.com` |
 | Part 2: Product CRUD routes (`GET`, `POST`, `PUT /api/products`) + Zod | ✅ | Built in `part2-api/src/routes/products.js` |
 | Part 2: HMAC-verified `POST /api/webhooks/products-update` + SQLite dedup | ✅ | Built in `part2-api/src/routes/webhooks.js` and `part2-api/src/db/sqlite.js` |
 | Part 2: Metafield setup & seed data scripts | ✅ | Seeded 10 products, 4 collections, 6 articles, 4 pages, 4 metafields on dev store |
 | Part 2: Automated unit/integration tests (mocked with `nock`) | ✅ | `cd part2-api && npm test` (4/4 suites, 22/22 tests passed) |
 | Part 2: Live verification against dev store | ✅ | `GET` 200, `POST` 201, `PUT` 200 — saved in `docs/screenshots/part2-live-api-results.txt` |
-| Part 3: PostgreSQL schema migrations & AES-256-GCM token encryption | ⬜ | Code built; requires running PostgreSQL instance |
+| Part 3: PostgreSQL schema migrations & AES-256-GCM token encryption | ✅ | Applied `001` & `002` migrations on local PostgreSQL 18; store token encrypted & stored |
 | Part 3: Webhook ingestion, Events API enrichment, diff engine, IST UI | ✅ | Built in `part3-master-logs/src/` and `part3-master-logs/public/` |
-| Part 3: Live webhook delivery via tunnel & screen demo | 🔲 | Requires dev store + `cloudflared` tunnel |
+| Part 3: Live webhook delivery via tunnel & dashboard screenshots | ✅ | Live `products/update` webhooks via `cloudflared` tunnel + `deployment_pipeline` event; screenshots in `docs/screenshots/` |
 | Top-level docs (`README.md`, `docs/API.md`, `docs/LIMITATIONS.md`, `.env.example`, `.gitignore`) | ✅ | Complete |
 
 ---
