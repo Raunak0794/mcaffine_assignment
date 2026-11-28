@@ -29,6 +29,11 @@ jobs:
           SHOPIFY_STORE: ${{ secrets.SHOPIFY_STORE }}
           SHOPIFY_THEME_ID: ${{ secrets.SHOPIFY_THEME_ID }}
         run: |
+          if [ -z "$MASTER_LOGS_URL" ] || [ -z "$DEPLOY_SECRET" ]; then
+            echo "MASTER_LOGS_URL or DEPLOY_SECRET secret not configured; skipping live webhook POST (sample CI pattern)."
+            exit 0
+          fi
+
           PAYLOAD=$(cat <<EOF
           {
             "repo": "${{ github.repository }}",
